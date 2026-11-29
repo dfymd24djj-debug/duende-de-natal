@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O Duende de Natal – planeador</title>
+<style>
+:root{--bg:#f9eeee;--card:#fffafa;--ink:#2a0a10;--soft:#691b06;--red:#750213;--green:#1d3e00;--gold:#e2a5b0;--blue:#accedb;--line:#ebcfd4;--navy:#750213;--cream:#f9eeee;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c0a0d;--card:#2b1216;--ink:#f9eeee;--soft:#e2a5b0;--red:#e2a5b0;--green:#accedb;--line:#4a2229;--navy:#4a0110;--on:#2a0a10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c0a0d;--card:#2b1216;--ink:#f9eeee;--soft:#e2a5b0;--red:#e2a5b0;--green:#accedb;--line:#4a2229;--navy:#4a0110;--on:#2a0a10;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.1}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--navy);color:#f6f1e7;padding:28px 0 22px}
+header small{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+header h1{font-size:clamp(34px,8vw,60px);margin-top:6px}
+header h1 i{color:var(--gold)}
+.bar{height:6px;background:rgba(255,255,255,.18);margin-top:16px;max-width:420px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.cnt{font-size:13px;margin-top:6px;color:#f3d3d9}
+.banner{background:var(--gold);color:#750213;padding:10px 0;font-size:14px}
+.banner .wrap{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:14px 12px;font:600 13px/1 -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--soft);white-space:nowrap;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{color:var(--red);border-color:var(--red)}
+main{padding:28px 0 56px}
+h2{font-size:clamp(28px,6vw,40px);color:var(--green);margin-bottom:6px}
+.lede{color:var(--soft);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px}
+.card h3{font-size:28px;margin:6px 0 10px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px;background:var(--blue);color:#1d3e00;margin-right:6px}
+.tag.e2{background:#e2a5b0;color:#750213}.tag.e3{background:#691b06;color:#fff}
+.tag.sp{background:var(--green);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:var(--on);font:600 14px/1.2 -apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.btn.l{background:transparent;color:var(--red)}
+.btn.s{min-height:36px;padding:6px 12px;font-size:13px}
+.btn.ok{background:var(--green);border-color:var(--green);color:var(--on)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal b{font-size:11px;color:var(--soft);text-align:center;text-transform:uppercase}
+.day{min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:5px;text-align:left;cursor:pointer;color:inherit;font:inherit;position:relative;overflow:hidden}
+.day span{display:block;font:22px/1 Georgia,serif}
+.day small{display:block;font-size:11px;line-height:1.2;color:var(--soft);margin-top:3px}
+.day.on{outline:2px solid var(--red)}
+.day.dn{background:var(--green);color:var(--on)}.day.dn small{color:var(--on);opacity:.8}
+.day.x{visibility:hidden}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
+.ck.g .t{text-decoration:line-through;color:var(--soft)}
+.ck small{display:block;color:var(--soft)}
+.letter{white-space:pre-line;font:italic 19px/1.45 Georgia,serif;margin:10px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fix{color:var(--soft)}
+footer{background:var(--navy);color:#f3d3d9;padding:22px 0;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.day.w0{border-bottom:4px solid var(--red)}.day.w1{border-bottom:4px solid var(--blue)}.day em{position:absolute;top:5px;right:6px;font:600 11px/1 -apple-system,sans-serif;font-style:normal;color:var(--soft)}.day.dn em{color:var(--on)}.day em.el{top:auto;bottom:9px;color:var(--red)}.day.dn em.el{color:var(--on)}
+header,main,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}
+#pr{display:none}
+@media print{@page{margin:10mm}body>*:not(#pr){display:none!important}body::before{display:none}body{background:#fff}#pr{display:block}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{border:5px double #750213;background:#f9eeee;color:#2a0a10;text-align:center;padding:26px 30px;min-height:262mm;display:flex;flex-direction:column;justify-content:center;gap:14px;break-after:page;page-break-after:always;overflow:hidden}
+.sheet:last-child{break-after:auto;page-break-after:auto}
+.sheet .rb{background:#750213;color:#e2a5b0;letter-spacing:.3em;text-transform:uppercase;font-size:12px;padding:8px;margin:-26px -30px 10px}
+.sheet h1{font:400 40px/1.1 Georgia,serif;color:#750213;margin:0}
+.sheet .sb{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#1d3e00}
+.sheet .bd{font:italic 21px/1.55 Georgia,serif;white-space:pre-line;text-align:left;margin:10px auto;max-width:150mm}
+.sheet .fl{color:#accedb;font-size:22px;letter-spacing:.3em}
+.sheet.note{min-height:0;padding:18px 24px;margin-bottom:6mm;break-inside:avoid;break-after:auto;page-break-after:auto}
+.sheet.note .bd{font-size:17px}.sheet.note h1{font-size:26px}.sheet.note .rb{margin:-18px -24px 6px}}
+input[type=time]{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.day{min-height:48px}.day small{display:none}.day span{font-size:18px}}
+</style></head>
+<body>
+<header><div class="wrap"><small>O teu Natal, planeado</small><h1 id="ti"></h1>
+<div class="bar"><i id="br"></i></div><div class="cnt" id="ct"></div><div class="cnt" id="tn" style="color:#e2a5b0;font-weight:600"></div></div></header>
+<div class="banner" id="bn"><div class="wrap"><span>Estás a ver uma família de exemplo. Põe o nome do(s) duende(s) e dos teus filhos e tudo se adapta.</span><button class="btn s l" data-t="fam" style="background:transparent;color:#750213;border-color:#750213">Personalizar</button></div></div>
+<nav><div class="wrap" role="tablist" id="tb"></div></nav>
+<main><div class="wrap" id="vw"></div></main>
+<footer><div class="wrap">Feito de raiz em português de Portugal. Não é afiliado nem aprovado pelos criadores de The Elf on the Shelf®; funciona com qualquer duende.<br>© 2026 Todos os direitos reservados. Para uso pessoal e familiar: não é permitido copiar, revender ou partilhar este planeador, no todo ou em parte, sem autorização escrita da autora.</div></footer>
+<div id="pr"></div><div class="toast" id="ts" role="status" aria-live="polite"></div>
+<script>
+const D=[
+["Chegada do {E}","Carta de boas-vindas;Saco ou caixa pequena","O {E} chega durante a noite com uma carta, sentado num sítio bem visível, como a mesa da cozinha. Explica as regras: olhar pode, tocar não.",1],
+["Pequeno-almoço em taça","Taça;Cereais;Colher","Está dentro de uma taça de cereais, de colher na mão, a tomar o pequeno-almoço antes de toda a gente.",1],
+["Teia de papel higiénico","Rolos de papel higiénico","Atravessa a sala com fios de papel higiénico, de um móvel ao outro, como numa pista secreta.",2],
+["Recado no espelho","Marcador de quadro branco","Deixa uma mensagem no espelho da casa de banho: “Bom dia, {K}! Já lavaram bem os dentes?”",1],
+["Pendurado na cortina","Fita-cola de papel","Está agarrado à cortina ou ao candeeiro, de braços abertos, a baloiçar.",1],
+["Neve de algodão","Algodão","Espalha “neve” de algodão pela estante e faz um boneco minúsculo.",2],
+["Letras de massa","Massa em forma de letras;Prato","Escreve o nome de {K} com letras de massa, num prato.",2],
+["Bolachas e leite","Bolachas;Copo de leite","Aparece a mergulhar uma bolacha num copo de leite, com migalhas à volta.",1],
+["Escorrega de livros","Livros;Um peluche pequeno","Monta um escorrega com livros empilhados e desce lá com um peluche.",2],
+["Hora da história","Peluches;Livro infantil","Lê uma história a todos os peluches, sentados em roda.",2],
+["Foto de grupo","Peluches;Telemóvel","Organiza uma foto de grupo com os bonecos e deixa o telemóvel pronto a disparar.",2],
+["Recado no frigorífico","Ímanes;Papel e caneta","Escreve no frigorífico um desafio para {K}: fazer hoje uma boa ação.",1],
+["Pista de obstáculos","Fita-cola de papel;Lã","Cruza o corredor com fios de lã e fita, com um aviso: “Passem sem tocar!”",3],
+["Lugares trocados","Papel;Caneta","Troca os lugares à mesa com cartões novos para {K} se sentarem onde nunca se sentaram.",1],
+["Boneco de pompons","Pompons ou bolas de algodão;Cola ou fita-cola","Faz um boneco de neve com pompons e deixa-o a vigiar a sala.",2],
+["Jogo de tabuleiro","Tabuleiro;Peões","Pára a meio de um jogo de tabuleiro, de lado, a ganhar a partida.",1],
+["Noite de chocolate quente","Chávenas;Marshmallows","Deixa as chávenas e os marshmallows preparados para uma noite de chocolate quente.",2],
+["Castelo de cartas","Baralho de cartas","Constrói uma casinha de cartas e senta-se à porta, todo orgulhoso.",3],
+["Peluches de pijama","Peluches;Meias ou lenços pequenos","Veste os peluches com meias ou lenços para uma festa do pijama.",2],
+["Enfeites na árvore","Enfeites;Fio","Pendura-se na árvore de Natal e muda alguns enfeites de sítio.",1],
+["Cartas ao Pai Natal","Papel;Envelopes","Deixa papel e envelopes para cada um escrever ao Pai Natal.",1],
+["Mala feita","Mala pequena ou saco","Está ao lado de uma mala pronta, com um recado: “Só faltam três noites!”",2],
+["Véspera tranquila","Papel;Caneta","Avisa que o Pai Natal vem em breve e pede que se deitem cedo.",1],
+["Despedida","Carta de despedida;Prenda pequena","Despede-se com uma carta e uma pequena prenda, e volta ao Pólo Norte até ao próximo ano.",1]
+];
+const L=[
+["Chegada","Olá, {K}!\n\nChamo-me {E} e o Pai Natal enviou-me para vos fazer companhia até ao Natal. Todas as noites, enquanto dormem, volto ao Pólo Norte para lhe contar como correram os vossos dias.\n\nPeço-vos só uma coisa: não me toquem, porque a minha magia é delicada. Falar comigo podem sempre, eu ouço tudo.\n\nCom carinho,\n{E}"],
+["A meio do caminho","{K}, já vai a meio a minha visita!\n\nContei ao Pai Natal coisas lindas: partilhas, ajudas, sorrisos. Ele ficou muito contente.\n\nContinuem assim, que o fim do caminho é o melhor.\n\nUm abraço do vosso\n{E}"],
+["Véspera de Natal","Querido(s) {K},\n\nAmanhã é Natal e o Pai Natal já está a aquecer as renas. Esta noite, durmam cedo e com o coração leve.\n\nEstou muito orgulhoso de vocês.\n\n{E}"],
+["Despedida","{K},\n\nChegou a hora de voltar para casa. Foi uma alegria viver convosco estes dias.\n\nDeixo-vos uma pequena prenda e a promessa de que regresso para o ano. Até lá, sejam bons uns para os outros.\n\nSaudades já,\n{E}"]
+];
+const R=[
+["Esqueci-me de o mexer","Põe-no esta noite num sítio ainda mais giro e deixa um bilhete.","{K}, ontem cheguei tão cansado do Pólo Norte que adormeci onde me sentei. Hoje faço melhor!"],
+["Alguém lhe tocou","Diz que a magia precisa de descanso: deixa-o uma noite no sítio, com um bilhete a pedir desculpa e um abraço.","{K}, alguém me tocou e perdi um pouco de magia. Se me deixarem descansar uma noite, volto em força."],
+["Sem tempo nem ideias","Muda-o apenas de sítio (topo do frigorífico, prateleira alta) com uma frase.","Esta noite só quis ver tudo lá de cima. Daqui, {K}, vejo-vos bem!"],
+["Estamos fora de casa","Leva-o contigo na mala e deixa-o num sítio novo cada noite, com uma fotografia.","{K}, vim convosco na viagem! Disseram que o Pólo Norte é longe, mas eu sei encontrar-vos."]
+];
+const T=[["hoje","Esta noite"],["cal","Calendário"],["mat","Materiais"],["car","Cartas"],["res","Resgates"],["lem","Lembretes"],["fam","A nossa família"]];
+const NV=["","Fácil","Médio","Elaborado"];
+let S={elf:"Pimpão",elves:null,ea:{},kids:["Inês","Tomás"],ad:["Mãe","Pai"],as:{},rt:["21:00","21:00"],ro:false,done:{},got:{},own:false};
+try{const x=JSON.parse(localStorage.getItem("duende24")||"null");if(x)S=Object.assign(S,x)}catch(e){}
+if(!Array.isArray(S.elves)||!S.elves.length)S.elves=[S.elf||"Pimpão"];
+const sv=()=>{try{localStorage.setItem("duende24",JSON.stringify(S))}catch(e){}};
+const who=n=>S.as[n]!==undefined?S.as[n]:(n-1)%2;
+const ef=n=>S.elves[(S.ea[n]!==undefined?S.ea[n]:(n-1))%S.elves.length];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ks=()=>{const k=S.kids.map(esc);return k.length>1?k.slice(0,-1).join(", ")+" e "+k[k.length-1]:(k[0]||"meninos")};
+const f=(s,e)=>s.replace(/\{E\}/g,esc(e||ef(cur))).replace(/\{K\}/g,ks());
+const pf=(s,e)=>s.replace(/\{E\}/g,e||ef(cur)).replace(/\{K\}/g,S.kids.join(", "));
+const now=new Date(),yr=now.getFullYear();
+let le=0,setm=false,tab="hoje",cur=now.getMonth()===11?Math.min(now.getDate(),24):1,CP=[];
+const nd=()=>Object.keys(S.done).filter(k=>S.done[k]).length;
+function head(){
+  document.getElementById("ti").innerHTML=S.elves.length>1?"O Natal dos <i>duendes</i>":"O Natal d"+(/^[aeiouáéíóú]/i.test(S.elves[0])?"’":"o ")+"<i>"+esc(S.elves[0])+"</i>";
+  document.getElementById("br").style.width=(nd()/24*100)+"%";
+  document.getElementById("ct").textContent=nd()+" de 24 noites cumpridas";
+  document.getElementById("tn").textContent="Noite "+cur+": vez de "+S.ad[who(cur)]+" · lembrete às "+S.rt[who(cur)];
+  document.getElementById("bn").hidden=S.own;
+  document.getElementById("tb").innerHTML=T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join("");
+}
+function vHoje(){
+  const d=D[cur-1],dn=S.done[cur],sp=cur===1||cur===24;
+  return `<h2>Esta noite</h2><p class="lede">Uma ideia por noite, de 1 a 24 de dezembro.</p>
+  <div class="card"><span class="tag${sp?" sp":""}">${sp?"Noite especial":"Noite "+cur}</span><span class="tag e${d[3]}">${NV[d[3]]}</span>
+  <h3>${f(d[0])}</h3><p>${f(d[2])}</p>
+  <div class="chips">${d[1].split(";").map(m=>`<span>${esc(m)}</span>`).join("")}</div>
+  <p class="fix">Vez de <b>${esc(S.ad[who(cur)])}</b> · lembrete às ${S.rt[who(cur)]}${S.elves.length>1?" · duende: <b>"+esc(ef(cur))+"</b>":""}</p>
+  <div class="acts"><button class="btn${dn?" ok":""}" data-a="done">${dn?"✓ Feito":"Marcar como feito"}</button>
+  <button class="btn l" data-a="swap">Trocar responsável</button>${S.elves.length>1?'<button class="btn l" data-a="swape">Trocar duende</button>':""}<button class="btn l" data-a="prev"${cur===1?" disabled":""}>← Anterior</button><button class="btn l" data-a="next"${cur===24?" disabled":""}>Seguinte →</button></div></div>
+  <p class="fix">Dica: prepara tudo na noite anterior e põe o despertador cedo para o {E} não se atrasar.</p>`.replace(/\{E\}/g,esc(ef(cur)));
+}
+function vCal(){
+  const off=(new Date(yr,11,1).getDay()+6)%7;
+  let h=["seg","ter","qua","qui","sex","sáb","dom"].map(x=>`<b>${x}</b>`).join("")+'<i class="day x"></i>'.repeat(off);
+  D.forEach((d,i)=>{const n=i+1;h+=`<button class="day w${who(n)}${S.done[n]?" dn":""}${n===cur?" on":""}" data-d="${n}"><em>${esc(S.ad[who(n)].charAt(0))}</em><span>${n}</span><small>${f(d[0],ef(n))}</small>${S.elves.length>1?`<em class="el">${esc(ef(n).charAt(0))}</em>`:""}</button>`});
+  return `<h2>Dezembro</h2><p class="lede">${setm?"Modo de edição: toca num dia para trocar o responsável.":"Toca num dia para o ver. A barra inferior mostra quem está de serviço; os dias a verde já estão cumpridos."}</p>
+  <p class="fix"><b style="color:var(--red)">▬</b> ${esc(S.ad[0])} · <b style="color:var(--blue)">▬</b> ${esc(S.ad[1])}</p>
+  <div class="acts" style="margin:0 0 14px"><button class="btn s${setm?" ok":" l"}" data-a="mode">${setm?"Concluir":"Definir dias"}</button><button class="btn s l" data-a="alt">Alternar</button><button class="btn s l" data-a="sw">Alternar (inverso)</button><button class="btn s l" data-a="half">Metade e metade</button></div><div class="cal">${h}</div>`;
+}
+function vMat(){
+  const m={};D.forEach((d,i)=>d[1].split(";").forEach(x=>(m[x]=m[x]||[]).push(i+1)));
+  const ks2=Object.keys(m).sort((a,b)=>a.localeCompare(b,"pt"));
+  return `<h2>Materiais</h2><p class="lede">Tudo o que vais precisar, com as noites em que cada coisa é usada. Marca o que já tens.</p>
+  <div class="card">${ks2.map(k=>`<label class="ck${S.got[k]?" g":""}" style="font-weight:400;margin:0"><input type="checkbox" data-g="${esc(k)}"${S.got[k]?" checked":""}><span class="t">${esc(k)}<small>Noites ${m[k].join(", ")}</small></span></label>`).join("")}</div>`;
+}
+function cp(t){CP.push(t);return CP.length-1}
+const lf=()=>S.elves[le%S.elves.length];
+function prn(k){
+  const fl='<div class="fl">❄ &nbsp; ❄ &nbsp; ❄</div>';
+  const sh=(t,s,b,c)=>`<section class="sheet ${c}"><div class="rb">✦ Do Pólo Norte ✦</div>${c?"":fl}<h1>${t}</h1><div class="sb">${s}</div><div class="bd">${b}</div>${c?"":fl}</section>`;
+  const i=k.slice(1),src=k[0]==="L"?L:R,ix=i===""?src.map((_,j)=>j):[+i];
+  document.getElementById("pr").innerHTML=ix.map(j=>k[0]==="L"?sh("Carta do "+esc(lf()),src[j][0],f(src[j][1],lf()),""):sh("Bilhete do "+esc(lf()),src[j][0],f(src[j][2],lf()),"note")).join("");
+  try{window.print()}catch(e){toast("Não foi possível imprimir")}
+}
+const elfSel=()=>S.elves.length>1?`<div class="acts" style="margin:0 0 14px">${S.elves.map((x,i)=>`<button class="btn s ${i===le%S.elves.length?"ok":"l"}" data-le="${i}">${esc(x)}</button>`).join("")}</div>`:"";
+function vCar(){
+  CP=[];
+  return `<h2>Cartas</h2><p class="lede">Quatro cartas prontas a imprimir ou a copiar, já com os vossos nomes.</p>${elfSel()}<div class="acts" style="margin:0 0 14px"><button class="btn" data-pr="L">Imprimir as 4 cartas</button></div><div class="grid">${L.map((l,i)=>{const t=f(l[1],lf());return `<div class="card"><span class="tag">${l[0]}</span><div class="letter">${t}</div><button class="btn s l" data-c="${cp(t.replace(/&amp;/g,"&"))}">Copiar</button> <button class="btn s" data-pr="L${i}">Imprimir</button></div>`}).join("")}</div>`;
+}
+function vRes(){
+  CP=[];
+  return `<h2>Resgates</h2><p class="lede">Para quando a vida acontece. Cada situação traz uma solução e um bilhete.</p>${elfSel()}<div class="acts" style="margin:0 0 14px"><button class="btn" data-pr="R">Imprimir os 4 bilhetes</button></div><div class="grid">${R.map((r,i)=>{const t=f(r[2],lf());return `<div class="card"><h3>${r[0]}</h3><p class="fix">${f(r[1])}</p><div class="letter">${t}</div><button class="btn s l" data-c="${cp(t)}">Copiar bilhete</button> <button class="btn s" data-pr="R${i}">Imprimir</button></div>`}).join("")}</div>`;
+}
+function vFam(){
+  return `<h2>A nossa família</h2><p class="lede">Os nomes aparecem em todas as noites, cartas e bilhetes.</p><div class="card">
+  <label for="fe">Nome(s) do(s) duende(s), separados por vírgulas</label><input type="text" id="fe" value="${esc(S.elves.join(", "))}" maxlength="80">
+  <label for="fk">Nomes dos filhos (separados por vírgulas)</label><input type="text" id="fk" value="${esc(S.kids.join(", "))}" maxlength="80">
+  <label for="fa0">Adulto 1</label><input type="text" id="fa0" value="${esc(S.ad[0])}" maxlength="20">
+  <label for="fa1">Adulto 2</label><input type="text" id="fa1" value="${esc(S.ad[1])}" maxlength="20">
+  <div class="acts"><button class="btn" data-a="save">Guardar</button><button class="btn l" data-a="reset">Recomeçar</button></div></div>`;
+}
+function vLem(){
+  CP=[];
+  const dias=w=>D.map((_,i)=>i+1).filter(n=>who(n)===w);
+  const cards=[0,1].map(w=>{const ds=dias(w),txt=S.ad[w]+" – lembrete às "+S.rt[w]+"\n"+ds.map(n=>n+" dez: "+pf(D[n-1][0],ef(n))).join("\n");
+    return `<div class="card"><span class="tag${w?"":" e2"}">${esc(S.ad[w])}</span><h3>${ds.length} noites</h3><p class="fix">${ds.join(", ")||"Nenhuma"} de dezembro</p>
+    <label for="rt${w}">Hora do lembrete</label><input type="time" id="rt${w}" data-rt="${w}" value="${S.rt[w]}">
+    <div class="acts"><button class="btn s l" data-c="${cp(txt)}">Copiar lista</button></div></div>`}).join("");
+  const nok=typeof Notification!=="undefined";
+  return `<h2>Lembretes</h2><p class="lede">Cada adulto tem a sua hora de aviso nas noites em que está de serviço. Os dias definem-se no Calendário.</p>
+  <div class="grid">${cards}</div>
+  <div class="card"><h3>Avisos neste dispositivo</h3><p class="fix">${nok?(S.ro?"Ativados. O aviso só toca com esta página aberta, por isso, para avisos garantidos, copia a lista e cria os lembretes na app Lembretes do telemóvel.":"Desativados. Quando ativados, só tocam com esta página aberta; para avisos garantidos, copia a lista para a app Lembretes do telemóvel."):"Este dispositivo não suporta avisos no navegador. Copia a lista para a app Lembretes do telemóvel."}</p>${nok?`<div class="acts"><button class="btn" data-a="notif">${S.ro?"Pedir permissão outra vez":"Ativar avisos"}</button></div>`:""}</div>`;
+}
+const V={hoje:vHoje,cal:vCal,mat:vMat,car:vCar,res:vRes,lem:vLem,fam:vFam};
+function render(){head();document.getElementById("vw").innerHTML=V[tab]()}
+function toast(m){const t=document.getElementById("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-t],[data-a],[data-d],[data-c],[data-le],[data-pr]");if(!b)return;
+  if(b.dataset.pr){prn(b.dataset.pr)}else if(b.dataset.le!==undefined){le=+b.dataset.le;render()}else if(b.dataset.t){tab=b.dataset.t;render();scrollTo(0,0)}
+  else if(b.dataset.d){cur=+b.dataset.d;if(setm){S.as[cur]=1-who(cur);sv();render()}else{tab="hoje";render();scrollTo(0,0)}}
+  else if(b.dataset.c){const t=CP[+b.dataset.c];try{navigator.clipboard.writeText(t).then(()=>toast("Copiado"),()=>toast("Não foi possível copiar"))}catch(x){toast("Não foi possível copiar")}}
+  else{const a=b.dataset.a;
+    if(a==="done"){S.done[cur]=!S.done[cur];sv();render()}
+    else if(a==="swap"){S.as[cur]=1-who(cur);sv();render()}
+    else if(a==="mode"){setm=!setm;render()}
+    else if(a==="swape"){const b0=(S.ea[cur]!==undefined?S.ea[cur]:cur-1)%S.elves.length;S.ea[cur]=(b0+1)%S.elves.length;sv();render()}
+    else if(a==="alt"||a==="sw"||a==="half"){S.as={};for(let n=1;n<=24;n++)S.as[n]=a==="alt"?(n-1)%2:a==="half"?(n>12?1:0):((n-1)%2?0:1);sv();render();toast("Dias atualizados")}
+    else if(a==="notif"){if(typeof Notification==="undefined"){toast("Este dispositivo não suporta avisos");return}Notification.requestPermission().then(p=>{S.ro=p==="granted";sv();render();toast(S.ro?"Avisos ativados":"Permissão recusada")}).catch(()=>toast("Não foi possível ativar"))}
+    else if(a==="prev"&&cur>1){cur--;render()}
+    else if(a==="next"&&cur<24){cur++;render()}
+    else if(a==="save"){S.ad=[document.getElementById("fa0").value.trim()||"Mãe",document.getElementById("fa1").value.trim()||"Pai"];const el=document.getElementById("fe").value.trim(),kk=document.getElementById("fk").value.split(",").map(x=>x.trim()).filter(Boolean);
+      S.elves=el.split(",").map(x=>x.trim()).filter(Boolean).slice(0,6);if(!S.elves.length)S.elves=["Pimpão"];S.elf=S.elves[0];S.ea={};le=0;S.kids=kk.length?kk:["meninos"];S.own=true;sv();tab="hoje";render();toast("Guardado")}
+    else if(a==="reset"){S.done={};S.got={};sv();render();toast("Recomeçámos")}}
+});
+document.addEventListener("change",e=>{const g=e.target.dataset.g;if(g!==undefined){S.got[g]=e.target.checked;sv();render()}
+  const r=e.target.dataset.rt;if(r!==undefined&&e.target.value){S.rt[+r]=e.target.value;sv();render();toast("Hora guardada")}});
+let lastN="";
+setInterval(()=>{if(!S.ro||typeof Notification==="undefined"||Notification.permission!=="granted")return;const n=new Date();if(n.getMonth()!==11||n.getDate()>24)return;const dn=n.getDate(),w=who(dn),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");if(hm===S.rt[w]&&lastN!==dn+"-"+hm){lastN=dn+"-"+hm;try{new Notification("Vez de "+S.ad[w]+": duende",{body:"Noite "+dn+": "+pf(D[dn-1][0],ef(dn))})}catch(x){}}},20000);
+document.addEventListener("contextmenu",e=>{if(!e.target.closest("input"))e.preventDefault()});
+["copy","cut"].forEach(t=>document.addEventListener(t,e=>{if(document.activeElement&&document.activeElement.tagName==="INPUT")return;e.preventDefault()}));
+document.addEventListener("dragstart",e=>e.preventDefault());
+render();
+</script></body></html>
